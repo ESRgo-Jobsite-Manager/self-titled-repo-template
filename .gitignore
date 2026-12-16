@@ -1,0 +1,27 @@
+# Dependencies & build output
+node_modules/
+dist/
+release-artifacts/
+.wrangler/
+
+# Environment & secrets — NEVER commit real keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Logs & caches
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="__PROJECT_TITLE__ — self-titled organization hub and Nemotron-ready GitHub Pages application."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <title>__PROJECT_TITLE__</title>
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">◆</span>
+          <div>
+            <p class="brand-kicker">__OWNER__ / __PROJECT_SLUG__</p>
+            <h1 class="brand-title">__PROJECT_TITLE__</h1>
+          </div>
+        </div>
+
+        <nav class="header-actions" aria-label="Workspace controls">
+          <span id="connection-badge" class="status-pill" data-state="demo" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="connection-label">Demo Mode</span>
+          </span>
+          <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Toggle color theme">
+            Theme
+          </button>
+          <a
+            class="btn btn-ghost"
+            href="https://github.com/__OWNER__/__PROJECT_SLUG__"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub ↗
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container layout-grid">
+      <section class="panel hero-panel" aria-labelledby="hub-heading">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Self-Titled Organization Hub</p>
+            <h2 id="hub-heading">Command Center &amp; Nemotron Bridge</h2>
+          </div>
+          <span class="tag">GitHub Pages Ready</span>
+        </div>
+
+        <p class="lead">
+          Traditional, zero-bloat static frontend wired for OpenAI-compatible NVIDIA Nemotron
+          endpoints via a decoupled API proxy—deployable inside this repo or from a dedicated API
+          organization with zero keys exposed in browser bundles.
+        </p>
+
+        <div class="quick-prompts" role="group" aria-label="Starter prompts">
+          <button
+            class="chip"
+            type="button"
+            data-prompt="Draft a daily jobsite readiness checklist covering safety, tools, materials, and sign-off items."
+          >
+            Daily Readiness Checklist
+          </button>
+          <button
+            class="chip"
+            type="button"
+            data-prompt="Summarize today's field punch list into priority P1, P2, and P3 actions with owner roles."
+          >
+            Prioritize Punch List
+          </button>
+          <button
+            class="chip"
+            type="button"
+            data-prompt="Outline an incident-free handover brief between morning and afternoon crews."
+          >
+            Crew Handover Brief
+          </button>
+        </div>
+      </section>
+
+      <aside class="panel config-panel" aria-labelledby="endpoint-heading">
+        <div class="panel-header">
+          <h2 id="endpoint-heading">Nemotron Endpoint</h2>
+          <button id="health-btn" class="btn btn-sm" type="button">Ping /health</button>
+        </div>
+
+        <form id="config-form" class="stack" autocomplete="off">
+          <label class="field">
+            <span class="field-label">API Proxy Base URL</span>
+            <input
+              id="api-base-url"
+              name="apiBaseUrl"
+              type="url"
+              placeholder="https://api.example.workers.dev (blank = Demo)"
+            />
+            <span class="field-hint">
+              Leave blank for offline Demo Mode, or point at <code>api-proxy/</code> or your
+              separate API organization.
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Nemotron Model</span>
+            <select id="model-select" name="model">
+              <option value="nvidia/llama-3.3-nemotron-super-49b-v1.5">
+                nvidia/llama-3.3-nemotron-super-49b-v1.5
+              </option>
+              <option value="nvidia/nemotron-3-nano-30b-a3b">
+                nvidia/nemotron-3-nano-30b-a3b
+              </option>
+              <option value="nvidia/llama-3.1-nemotron-70b-instruct">
+                nvidia/llama-3.1-nemotron-70b-instruct
+              </option>
+              <option value="nvidia/llama-3.1-nemotron-nano-8b-v1">
+                nvidia/llama-3.1-nemotron-nano-8b-v1
+              </option>
+            </select>
+          </label>
+
+          <div class="row-between">
+            <label class="checkbox-field">
+              <input id="stream-toggle" type="checkbox" checked />
+              <span>Stream SSE tokens</span>
+            </label>
+            <button class="btn btn-secondary btn-sm" type="submit">Apply</button>
+          </div>
+        </form>
+
+        <dl class="meta-list" aria-label="Runtime diagnostics">
+          <div>
+            <dt>Mode</dt>
+            <dd id="diag-mode">Demo (offline)</dd>
+          </div>
+          <div>
+            <dt>Latency</dt>
+            <dd id="diag-latency">—</dd>
+          </div>
+          <div>
+            <dt>Security</dt>
+            <dd>Zero keys in client bundle</dd>
+          </div>
+        </dl>
+      </aside>
+
+      <section class="panel console-panel" aria-labelledby="console-heading">
+        <div class="panel-header">
+          <h2 id="console-heading">Interactive Console</h2>
+          <div class="toolbar">
+            <button id="export-btn" class="btn btn-ghost btn-sm" type="button">Export JSON</button>
+            <button id="clear-btn" class="btn btn-ghost btn-sm" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div id="transcript" class="transcript" role="log" aria-live="polite" aria-relevant="additions text">
+          <article class="msg msg-system">
+            <header class="msg-meta">System</header>
+            <p class="msg-body">
+              Ready. Select a starter prompt or send an instruction below. When no API proxy URL is
+              set, responses run in local Demo Mode so GitHub Pages stays interactive out of the box.
+            </p>
+          </article>
+        </div>
+
+        <form id="prompt-form" class="composer">
+          <label class="sr-only" for="prompt-input">Message to Nemotron</label>
+          <textarea
+            id="prompt-input"
+            rows="3"
+            placeholder="Ask Nemotron to draft a field brief, checklist, or structured JSON plan... (Ctrl+Enter to send)"
+            required
+          ></textarea>
+          <div class="composer-actions">
+            <span id="status-message" class="hint-text" role="status"></span>
+            <div class="toolbar">
+              <button id="stop-btn" class="btn btn-danger" type="button" hidden>Stop</button>
+              <button id="send-btn" class="btn btn-primary" type="submit">Send</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>__PROJECT_TITLE__ · MIT License · Built on Vite + Vanilla ES Modules</p>
+        <p>Static GitHub Pages UI · Decoupled Nemotron API Gateway</p>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

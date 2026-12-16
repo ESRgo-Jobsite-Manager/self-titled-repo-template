@@ -1,0 +1,23 @@
+{
+  "name": "__PROJECT_SLUG__",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "__PROJECT_TITLE__ — self-titled organization hub with GitHub Pages UI, Nemotron API client, decoupled edge proxy, CI/CD, and repository governance.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "check:syntax": "node -e \"import('node:fs').then(async fs => { const { execFileSync } = await import('node:child_process'); const walk = (d) => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(d + '/' + e.name) : (/\\.m?js$/.test(e.name) ? [d + '/' + e.name] : [])) : []; const files = ['vite.config.js', ...walk('src'), ...walk('api-proxy'), ...walk('tests')].filter(f => fs.existsSync(f)); for (const f of files) { execFileSync(process.execPath, ['--check', f], { stdio: 'inherit' }); } console.log('Syntax OK:', files.length, 'files'); })\"",
+    "proxy:dev": "node api-proxy/local-server.mjs",
+    "init": "bash scripts/init-template.sh"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
