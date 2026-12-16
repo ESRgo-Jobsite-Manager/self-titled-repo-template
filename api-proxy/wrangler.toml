@@ -1,0 +1,12 @@
+name = "__PROJECT_SLUG__-nemotron-proxy"
+main = "src/worker.js"
+compatibility_date = "2025-10-01"
+
+[vars]
+UPSTREAM_BASE_URL = "https://integrate.api.nvidia.com/v1"
+NEMOTRON_DEFAULT_MODEL = "nvidia/llama-3.3-nemotron-super-49b-v1.5"
+ALLOWED_ORIGINS = "https://__OWNER__.github.io,http://localhost:5173"
+MAX_TOKENS_CAP = "2048"
+
+# Set secret via CLI (NEVER commit real keys here):
+#   npx wrangler secret put NVIDIA_API_KEY
