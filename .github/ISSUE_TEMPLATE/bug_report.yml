@@ -1,0 +1,22 @@
+name: Bug Report
+description: Report a defect in the GitHub Pages UI, Nemotron client, or API proxy.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Component
+      options:
+        - GitHub Pages UI
+        - Nemotron Client (SSE / Streaming)
+        - Decoupled API Proxy (api-proxy/)
+        - CI / Workflows
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Steps to reproduce, expected behavior, and actual behavior.
+    validations:
+      required: true

@@ -1,0 +1,22 @@
+name: API / Nemotron Integration
+description: Track connecting a Cloudflare Worker proxy or separate API organization/repo.
+labels: ["api"]
+body:
+  - type: dropdown
+    id: topology
+    attributes:
+      label: API Hosting Topology
+      options:
+        - Bundled api-proxy/ (Cloudflare Worker)
+        - Separate API Repository in this Organization
+        - Dedicated Separate API Organization
+        - Local / Self-Hosted OpenAI-Compatible Server (vLLM / Ollama)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Endpoint & Model Details
+      description: Target model ID, CORS origins, rate limits (NEVER paste API keys here).
+    validations:
+      required: true

@@ -1,0 +1,64 @@
+name: Branch Guard
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  branch-guard:
+    name: branch-guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify no secret or environment files are tracked
+        run: |
+          set -euo pipefail
+          FORBIDDEN=$(git ls-files | grep -E '(^|/)\.env(\.[^e]|$)|\.pem$|\.key$|id_rsa|id_ed25519' || true)
+          if [ -n "$FORBIDDEN" ]; then
+            echo "::error::Forbidden secret or credential file(s) detected in Git index:"
+            echo "$FORBIDDEN"
+            exit 1
+          fi
+          echo "No forbidden secret files tracked."
+
+      - name: Validate repository protection files
+        run: |
+          set -euo pipefail
+          test -s .github/CODEOWNERS || { echo "::error::Missing or empty .github/CODEOWNERS"; exit 1; }
+          python3 -m json.tool .github/rulesets/main-protection.json > /dev/null
+          echo "CODEOWNERS and main-protection.json validated."
+
+      - name: Check PR commit subject discipline
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          FAILED=0
+          while IFS= read -r sha; do
+            subject=$(git log -1 --format=%s "$sha")
+            len=${#subject}
+            if [ "$len" -gt 72 ]; then
+              echo "::warning::Commit $sha subject exceeds 72 chars ($len): $subject"
+            fi
+            if echo "$subject" | grep -qiE '^(wip|fixup!|squash!)'; then
+              echo "::error::Commit $sha has uncleaned WIP/fixup/squash prefix: $subject"
+              FAILED=1
+            fi
+          done < <(git rev-list --no-merges "${BASE_SHA}..${HEAD_SHA}")
+          if [ "$FAILED" -ne 0 ]; then
+            exit 1
+          fi
+          echo "PR commit checks passed."

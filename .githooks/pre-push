@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Local pre-push hook to prevent accidental direct pushes or deletions on main.
+# Enable with: git config core.hooksPath .githooks
+
+set -euo pipefail
+
+PROTECTED_BRANCH="refs/heads/main"
+ZERO_SHA="0000000000000000000000000000000000000000"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "$PROTECTED_BRANCH" ]; then
+    if [ "$local_sha" = "$ZERO_SHA" ]; then
+      echo "ERROR: Deleting protected branch 'main' is blocked by .githooks/pre-push." >&2
+      exit 1
+    fi
+    echo "ERROR: Direct push to protected branch 'main' is blocked by .githooks/pre-push." >&2
+    echo "Push to a feature branch and open a Pull Request instead." >&2
+    exit 1
+  fi
+done
+
+exit 0
